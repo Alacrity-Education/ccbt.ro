@@ -87,9 +87,9 @@ export const PostHero: React.FC<{
           </div>
           {subtitle && (
             <div className="">
-              <h1 className="mb-6 text-xl md:text-3xl lg:text-4xl">
+              <p className="mb-6 text-xl md:text-3xl lg:text-4xl">
                 {subtitle}
-              </h1>
+              </p>
             </div>
           )}
           <div className="flex flex-col gap-4 md:flex-row md:gap-16">

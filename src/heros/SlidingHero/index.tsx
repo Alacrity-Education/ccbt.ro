@@ -146,14 +146,14 @@ const Slide = ({
       <div className="font-base relative z-20 container mx-auto pt-24 pb-24 sm:pb-28">
         <div className={cn("max-w-4xl", column)}>
           {title && (
-            <h1
+            <h2
               className={cn(
                 "mb-5 max-w-[15ch] text-4xl leading-[0.98] font-semibold tracking-tight text-balance sm:text-5xl md:text-7xl md:leading-[0.95]",
                 line,
               )}
             >
               {title}
-            </h1>
+            </h2>
           )}
           {subtitle && (
             <p

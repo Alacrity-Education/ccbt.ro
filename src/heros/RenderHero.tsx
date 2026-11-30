@@ -14,12 +14,26 @@ const IMPACT: Record<string, HeroImpact> = {
   lowImpact: 'low',
 }
 
-type RenderHeroProps = Page['hero']
+type RenderHeroProps = Page['hero'] & {
+  /** What the page is called, for its h1 when the hero does not print one. */
+  pageTitle?: string | null
+}
 
-export const RenderHero: React.FC<RenderHeroProps> = (props) => {
+export const RenderHero: React.FC<RenderHeroProps> = ({ pageTitle, ...props }) => {
   const { type } = props || {}
 
-  if (!type || type === 'none') return null
+  // Every page gets exactly one h1, and this is the one place that knows
+  // whether the hero prints it: the image heroes do, when they have a title.
+  // The slider does not — its slides are headed h2, since ten slides each
+  // claiming to be the page's title is what a screen reader used to announce —
+  // and a page with no hero has none at all. Those get the page's name as an
+  // h1 that is read out but not drawn, so the outline starts where it should
+  // without changing a layout the editors designed around.
+  const heroPrintsH1 = Boolean(type && IMPACT[type] && props.title)
+  const hiddenH1 =
+    !heroPrintsH1 && pageTitle ? <h1 className="sr-only">{pageTitle}</h1> : null
+
+  if (!type || type === 'none') return hiddenH1
 
   const selected = (props as { bgColor?: HeroOverlay | null }).bgColor ?? null
 
@@ -54,6 +68,7 @@ export const RenderHero: React.FC<RenderHeroProps> = (props) => {
 
   return (
     <>
+      {hiddenH1}
       {hero}
       {/* Purple transition strip between the hero and the sections below.
           Raised deliberately: the first motif run starts one strip-height above

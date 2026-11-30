@@ -8,6 +8,7 @@ import { homeStatic } from '@/endpoints/seed/home-static'
 import { RenderBlocks } from '@/blocks/RenderBlocks'
 import { RenderHero } from '@/heros/RenderHero'
 import { generateMeta } from '@/utilities/generateMeta'
+import { INSTITUTION_NAME } from '@/utilities/siteMeta'
 import PageClient from './page.client'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
 import { staticParams } from '@/utilities/buildTimeParams'
@@ -70,7 +71,14 @@ export default async function Page({ params: paramsPromise }: Args) {
 
       {draft && <LivePreviewListener />}
 
-      <RenderHero {...hero} />
+      <RenderHero
+        {...hero}
+        // The page's own title, not the hero's: a hero keeps its title field
+        // when switched to a type that does not show it, and that leftover is
+        // what a screen reader would announce. The home page's record is
+        // called "home"; the page is the institution.
+        pageTitle={page.slug === 'home' ? INSTITUTION_NAME : page.title}
+      />
 
       {/* The ribbons are drawn per run of blocks that show them, inside
           RenderBlocks, which is the only place that knows which blocks those

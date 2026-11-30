@@ -6,5 +6,8 @@
  */
 export const SITE_NAME = 'CCBT | Centrul Cultural Botoșani'
 
+/** The institution's own name, without the abbreviation: the home page's h1. */
+export const INSTITUTION_NAME = 'Centrul Cultural Botoșani'
+
 export const SITE_DESCRIPTION =
   'Centrul Cultural Botoșani — evenimente, expoziții și publicații culturale.'

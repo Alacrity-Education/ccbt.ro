@@ -97,12 +97,17 @@ export default async function RootLayout({
           {children}
           <Footer />
         </Providers>
+        {/* Pinned, with its hash: `@latest` let whatever was published next
+            run on every page, unreviewed. To upgrade, change the version and
+            recompute the hash (sha384 of the file, base64). */}
         <Script
           strategy="lazyOnload"
           id={"accessiblity"}
           src={
-            "https://cdn.jsdelivr.net/npm/sienna-accessibility@latest/dist/sienna-accessibility.umd.js"
+            "https://cdn.jsdelivr.net/npm/sienna-accessibility@2.2.333/dist/sienna-accessibility.umd.js"
           }
+          integrity="sha384-0KH2WYpIKGviyNd2L73jN0B5O/d6vMdncUyRe/ZuE1f9wLaExDOAJE6OH5TQRtOQ"
+          crossOrigin="anonymous"
         ></Script>
       </body>
     </html>
