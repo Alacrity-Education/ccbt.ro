@@ -6,7 +6,7 @@
 
 1.1. Prezentul site, disponibil la adresa ccbt.ro și la subdomeniile acesteia („**Site-ul**”), este administrat de **Centrul Cultural Botoșani**, instituție publică de cultură aflată sub autoritatea Consiliului Județean Botoșani, înființată în anul 2026 prin [], cu sediul în [], cod de identificare fiscală (CIF) [] („**noi**”, „**Centrul**”).
 
-1.2. Centrul acționează în calitate de operator al datelor cu caracter personal furnizate de utilizatori și descrise în prezenta politică, în înțelesul articolului 4 punctul 7 din Regulamentul (UE) 2016/679 („**RGPD**”), în limitele arătate mai jos.
+1.2. Centrul acționează în calitate de operator al datelor cu caracter personal descrise în prezenta politică, în înțelesul articolului 4 punctul 7 din Regulamentul (UE) 2016/679 („**RGPD**”), în limitele arătate mai jos.
 
 1.3. Solicitările privind prezenta politică sau exercitarea drepturilor prevăzute la secțiunea 9 ne pot fi adresate la adresa de e-mail contact@ccbt.ro sau, în scris, la sediul Centrului, și vor fi soluționate fără întârziere.
 
@@ -25,6 +25,8 @@
 3.2. Nu vindem date cu caracter personal. Nu prelucrăm date cu caracter personal în scopuri de publicitate comportamentală și nu luăm decizii bazate exclusiv pe prelucrarea automată care să producă efecte juridice asupra persoanelor vizate sau care să le afecteze în mod similar într-o măsură semnificativă, în înțelesul articolului 22 din RGPD.
 
 3.3. Întrucât Centrul este o autoritate publică, temeiul prevăzut la articolul 6 alineatul (1) litera (f) din RGPD — interesul legitim — nu poate fi invocat pentru prelucrările efectuate în îndeplinirea atribuțiilor sale, potrivit ultimului paragraf al articolului 6 alineatul (1) din RGPD. Prelucrările descrise mai jos se întemeiază, după caz, pe articolul 6 alineatul (1) litera (a), (b), (c) sau (e) din RGPD.
+
+3.4. Sarcinile de interes public ale Centrului, la care se raportează prelucrările întemeiate pe articolul 6 alineatul (1) litera (e) din RGPD, sunt stabilite, potrivit articolului 6 alineatul (3) din RGPD, prin actul de înființare menționat la clauza 1.1, prin regulamentul de organizare și funcționare al Centrului și prin Ordonanța Guvernului nr. 21/2007 privind instituțiile și companiile de spectacole sau concerte, precum și desfășurarea activității de impresariat artistic. Acestea cuprind, în principal, realizarea și prezentarea de spectacole și concerte, cercetarea, conservarea și promovarea culturii tradiționale și informarea publicului cu privire la activitatea Centrului.
 
 ### 4. Categoriile de date cu caracter personal, scopurile și temeiurile juridice
 
@@ -70,7 +72,7 @@
 
 4.4.2. Pentru a limita transmiterile automate, formularele conțin un câmp invizibil pentru vizitatori, iar serverul reține în memoria de lucru, pentru cel mult zece minute, adresa IP de la care provine o transmitere, exclusiv pentru a limita numărul de transmiteri succesive. Adresa IP nu este stocată împreună cu transmiterea și nu este păstrată după expirarea acestui interval.
 
-4.4.3. **Scop.** Primirea comunicării și răspunsul la aceasta, precum și desfășurarea corespondenței ulterioare sau a oricărui demers precontractual care decurge din aceasta.
+4.4.3. **Scop.** Primirea comunicării și răspunsul la aceasta, desfășurarea corespondenței ulterioare și, după caz, demersurile premergătoare încheierii unui contract, cum ar fi programarea unui spectacol al Ansamblului Artistic Profesionist „Rapsozii Botoșanilor – Ioan Cobâlă” sau încheierea unui contract de voluntariat.
 
 4.4.4. **Temei juridic.** Articolul 6 alineatul (1) litera (e) din RGPD, pentru comunicările adresate Centrului în legătură cu atribuțiile sale; articolul 6 alineatul (1) litera (c) din RGPD, coroborat cu Legea nr. 544/2001 sau cu Ordonanța Guvernului nr. 27/2002, în măsura în care comunicarea constituie o solicitare de informații de interes public, respectiv o petiție; articolul 6 alineatul (1) litera (b) din RGPD, atunci când transmiterea este efectuată în vederea luării unor măsuri la cererea persoanei vizate înaintea încheierii unui contract sau în vederea executării unui contract; articolul 6 alineatul (1) litera (a) din RGPD, în cazul abonării la buletinul informativ, consimțământul putând fi retras oricând.
 
@@ -79,6 +81,8 @@
 4.4.6. Persoanele vizate sunt rugate să nu transmită, prin intermediul unui formular web, date din categoriile speciale prevăzute la articolul 9 alineatul (1) din RGPD. Atunci când comunicarea unor astfel de date este necesară, ne poate fi solicitat un mijloc adecvat de transmitere, la adresa indicată la clauza 1.3.
 
 4.4.7. Atunci când suntem notificați prin e-mail cu privire la o transmitere sau corespondăm prin e-mail cu expeditorul ca răspuns la aceasta, corespondența este transmisă prin Google Workspace, serviciu furnizat de Google Ireland Limited.
+
+4.4.8. Datele transmise prin formularul de înscriere în programul de voluntariat — numele, data nașterii, localitatea, datele de contact, ocupația, disponibilitatea, experiența și motivația candidatului, precum și, în cazul minorilor, numele și numărul de telefon ale părintelui sau reprezentantului legal — sunt prelucrate în vederea selecției voluntarilor și a încheierii și executării contractului de voluntariat, potrivit Legii voluntariatului nr. 78/2014, în temeiul articolului 6 alineatul (1) litera (b) din RGPD. În privința minorilor se aplică și secțiunea 11.
 
 #### 4.5. Instrumentul de accesibilitate
 
@@ -89,6 +93,16 @@
 4.5.3. Atunci când vizitatorul modifică o setare de accesibilitate, instrumentul stochează preferința astfel exprimată în memoria locală a navigatorului sau, dacă aceasta nu este disponibilă, într-un cookie plasat pe domeniul Site-ului, valabil 365 de zile. Nicio astfel de informație nu este stocată înainte de exprimarea unei preferințe și nu ne este transmisă.
 
 4.5.4. **Temei juridic.** Articolul 6 alineatul (1) litera (e) din RGPD pentru punerea la dispoziție a instrumentului, asigurarea accesibilității conținutului digital făcând parte din obligațiile Centrului; articolul 5 alineatul (3) teza a doua din Directiva 2002/58/CE, astfel cum a fost transpus prin Legea nr. 506/2004, pentru stocarea preferinței, aceasta fiind strict necesară pentru furnizarea unei funcționalități solicitate în mod expres de vizitator.
+
+#### 4.6. Date cu caracter personal publicate pe Site
+
+4.6.1. Site-ul cuprinde și date cu caracter personal ale unor persoane care nu sunt vizitatori ai acestuia: numele, funcția și, după caz, fotografia personalului Centrului; numele, localitatea, domeniul de activitate și imaginile artiștilor, meșterilor populari și creatorilor prezentați; imagini realizate la evenimentele organizate de Centru.
+
+4.6.2. **Scop.** Informarea publicului cu privire la organizarea și activitatea Centrului și promovarea patrimoniului cultural și a creatorilor din județul Botoșani.
+
+4.6.3. **Temei juridic.** Articolul 6 alineatul (1) litera (c) din RGPD, coroborat cu Legea nr. 544/2001, pentru informațiile pe care Centrul are obligația să le publice din oficiu; articolul 6 alineatul (1) litera (e) din RGPD pentru celelalte informații privind activitatea Centrului; articolul 6 alineatul (1) litera (a) din RGPD atunci când publicarea se întemeiază pe consimțământul persoanei vizate.
+
+4.6.4. Persoana vizată poate solicita oricând, la adresa indicată la clauza 1.3, rectificarea sau eliminarea informațiilor care o privesc și se poate opune publicării acestora, în condițiile secțiunii 9.
 
 ### 5. Cookie-uri și tehnologii similare
 
@@ -130,11 +144,13 @@
 
 8.1. Datele cu caracter personal sunt păstrate pe următoarele durate:
 
-- **Accesarea Site-ului (clauza 4.1)** — []. Înregistrările deținute de Cloudflare sunt păstrate potrivit acordului său de prelucrare a datelor.
+- **Accesarea Site-ului (clauza 4.1)** — jurnalele tehnice ale serverului menționat la clauza 4.1.2 sunt păstrate cel mult treizeci de zile. Înregistrările deținute de Cloudflare sunt păstrate potrivit acordului său de prelucrare a datelor.
 - **Funcționalitatea de hartă (clauza 4.2)** — înregistrările cererilor păstrate de CARTO, cu adresa IP trunchiată, sunt șterse după treizeci de zile de la cerere.
-- **Formulare transmise prin Site (clauza 4.4)** — [].
+- **Formulare transmise prin Site (clauza 4.4)** — pe durata necesară soluționării comunicării; ulterior, transmiterile care devin documente de arhivă se păstrează potrivit termenelor din nomenclatorul arhivistic al Centrului, aprobat potrivit Legii nr. 16/1996, iar celelalte se șterg în cel mult douăsprezece luni de la soluționarea comunicării.
+- **Înscrierea în programul de voluntariat (clauza 4.4.8)** — pe durata contractului de voluntariat și, ulterior, potrivit termenelor din nomenclatorul arhivistic al Centrului; înscrierile care nu se finalizează prin încheierea unui contract de voluntariat se șterg în cel mult șase luni de la încheierea selecției.
 - **Abonarea la buletinul informativ (clauza 4.4)** — până la retragerea consimțământului.
 - **Adresa IP utilizată pentru limitarea transmiterilor (clauza 4.4.2)** — cel mult zece minute, exclusiv în memoria de lucru a serverului.
+- **Date publicate pe Site (clauza 4.6)** — cât timp sunt necesare scopului pentru care au fost publicate, sub rezerva clauzei 8.2.
 
 8.2. Prin derogare de la clauza 8.1, datele cu caracter personal pot fi păstrate pe o durată mai lungă atunci când păstrarea este necesară pentru respectarea unei obligații legale care ne revine, inclusiv a celor prevăzute de Legea Arhivelor Naționale nr. 16/1996 pentru documentele care intră sub incidența acesteia, sau atunci când este necesară pentru constatarea, exercitarea sau apărarea unui drept în instanță, și, în acest caz, exclusiv pe durata respectivei cerințe sau necesități.
 
@@ -152,7 +168,7 @@ d) de a obține restricționarea prelucrării, în situațiile prevăzute la art
 
 e) de a primi datele cu caracter personal pe care ni le-au furnizat, într-un format structurat, utilizat în mod curent și care poate fi citit automat, și de a transmite aceste date altui operator, atunci când prelucrarea se întemeiază pe consimțământ sau pe un contract și se efectuează prin mijloace automate (articolul 20 din RGPD);
 
-f) de a se opune în orice moment, din motive legate de situația lor particulară, prelucrărilor întemeiate pe articolul 6 alineatul (1) litera (e) din RGPD, inclusiv celor descrise la clauzele 4.1, 4.2, 4.3, 4.4 și 4.5, caz în care vom înceta prelucrarea, cu excepția situației în care demonstrăm că avem motive legitime și imperioase care justifică prelucrarea și care prevalează asupra intereselor, drepturilor și libertăților persoanei vizate sau că prelucrarea este necesară pentru constatarea, exercitarea sau apărarea unui drept în instanță (articolul 21 din RGPD);
+f) de a se opune în orice moment, din motive legate de situația lor particulară, prelucrărilor întemeiate pe articolul 6 alineatul (1) litera (e) din RGPD, inclusiv celor descrise la clauzele 4.1, 4.2, 4.3, 4.4, 4.5 și 4.6, caz în care vom înceta prelucrarea, cu excepția situației în care demonstrăm că avem motive legitime și imperioase care justifică prelucrarea și care prevalează asupra intereselor, drepturilor și libertăților persoanei vizate sau că prelucrarea este necesară pentru constatarea, exercitarea sau apărarea unui drept în instanță (articolul 21 din RGPD);
 
 g) de a-și retrage consimțământul în orice moment, atunci când prelucrarea se întemeiază pe articolul 6 alineatul (1) litera (a) din RGPD, fără a afecta legalitatea prelucrării efectuate pe baza consimțământului înainte de retragerea acestuia.
 
