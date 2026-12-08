@@ -2,6 +2,7 @@ import type { Block } from "payload";
 
 import { richTextEditor } from "@/fields/richTextEditor";
 import { sectionBackground } from "@/fields/sectionBackground"
+import { sectionDividers } from "@/fields/sectionDividers";
 
 import { MONTHS_RO } from "./groupByMonth";
 
@@ -25,6 +26,7 @@ export const Archive: Block = {
       options: [
         { label: "Text", value: "text" },
         { label: "Cards", value: "cards" },
+        { label: "Timeline", value: "timeline" },
       ],
       defaultValue: "text",
     },
@@ -133,6 +135,8 @@ export const Archive: Block = {
       admin: {
         condition: (_, siblingData) => siblingData.populateBy === "collection",
         step: 1,
+        description:
+          "How many posts to take, newest first. On the Timeline style a month the limit cuts through is left out whole rather than shown with only some of its events, so set it high enough to cover the months you want shown.",
       },
       defaultValue: 10,
       label: "Limit",
@@ -203,6 +207,46 @@ export const Archive: Block = {
         },
       ],
     },
+    // Timeline only. The months link to the same month on another page — the
+    // events page, whose Cards archive heads each month with an anchor — so
+    // the button needs a page to go to and nothing else: the anchor comes from
+    // the month's own name (see ArchiveBlock/MonthHeading).
+    {
+      name: "timelineLinkPage",
+      type: "relationship",
+      relationTo: "pages",
+      label: "Month buttons lead to",
+      admin: {
+        condition: (_, siblingData) => siblingData.style === "timeline",
+        description:
+          'Each month gets a button to the same month on this page: with "Evenimente" chosen, the April button opens /evenimente#aprilie-2026. Leave empty for no buttons.',
+      },
+    },
+    {
+      name: "timelineLinkLabel",
+      type: "text",
+      label: "Button text",
+      defaultValue: "Descoperă mai multe",
+      admin: {
+        condition: (_, siblingData) =>
+          siblingData.style === "timeline" && Boolean(siblingData.timelineLinkPage),
+      },
+    },
+    // The timeline runs full width on its own fill in either block, and is
+    // finished with the cut edges the same way — see blocks/RenderBlocks.
+    {
+      name: "showDividers",
+      type: "checkbox",
+      label: "Show dividers",
+      defaultValue: true,
+      admin: {
+        condition: (_, siblingData) => siblingData.style === "timeline",
+      },
+    },
+    ...sectionDividers(
+      (_, sibling) =>
+        sibling?.style === "timeline" && sibling?.showDividers !== false,
+    ),
       sectionBackground,
   ],
   labels: {

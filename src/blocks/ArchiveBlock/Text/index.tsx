@@ -2,12 +2,13 @@ import type { Post, ArchiveBlock as ArchiveBlockProps } from "@/payload-types";
 
 import React from "react";
 
-import { getReader } from "@/utilities/frontendData";
 import Link from "next/link";
 
 import RichText from "@/components/RichText";
 import { brandSurface } from "@/utilities/brand";
 import { cn } from "@/utilities/ui";
+
+import { fetchArchivePosts } from "../fetchPosts";
 
 /**
  * One entry in the list. The two brand surfaces alternate down the list, so
@@ -38,42 +39,9 @@ export const TextArchiveBlock: React.FC<
     id?: string | null;
   }
 > = async (props) => {
-  const {
-    id,
-    introContent,
-    categories,
-    limit: limitFromProps,
-    populateBy,
-    selectedDocs,
-  } = props;
+  const { id, introContent } = props;
 
-  const limit = limitFromProps || 4;
-
-  let posts: Post[] = [];
-
-  if (populateBy === "collection") {
-    const payload = await getReader();
-
-    const flattenedCategories = categories?.map((category) =>
-      typeof category === "object" ? category.id : category,
-    );
-
-    const fetchedPosts = await payload.find({
-      collection: "posts",
-      depth: 1,
-      sort: "-publishedAt",
-      limit,
-      ...(flattenedCategories && flattenedCategories.length > 0
-        ? { where: { categories: { in: flattenedCategories } } }
-        : {}),
-    });
-
-    posts = fetchedPosts.docs;
-  } else if (selectedDocs?.length) {
-    posts = selectedDocs
-      .map((post) => (typeof post.value === "object" ? post.value : null))
-      .filter(Boolean) as Post[];
-  }
+  const { posts } = await fetchArchivePosts(props, 4);
 
   return (
     <div className="container mx-auto" id={`block-${id}`}>

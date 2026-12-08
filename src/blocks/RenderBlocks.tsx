@@ -59,14 +59,25 @@ const blockComponents = {
  */
 type BlockLayout = {
   variant?: string | null;
+  style?: string | null;
   showMotif?: boolean | null;
   showDividers?: boolean | null;
   dividerTop?: SectionDividerProps;
   dividerBottom?: SectionDividerProps;
 };
 
+/**
+ * The timeline comes two ways — written by hand in its own block, or built from
+ * posts by the Archive block's Timeline style — and is the same section either
+ * way: banded, edged on the same toggle, opaque to the ribbon.
+ */
+const isTimeline = (blockType: string, block: BlockLayout): boolean =>
+  blockType === "timeline" ||
+  (blockType === "archive" && block.style === "timeline");
+
 const isBanded = (blockType: string, block: BlockLayout): boolean =>
-  blockType === "timeline" || (blockType === "cta" && block.variant === "base");
+  isTimeline(blockType, block) ||
+  (blockType === "cta" && block.variant === "base");
 
 /**
  * Banded and edged are separate questions. The band — full measure, own fill —
@@ -82,7 +93,7 @@ const isBanded = (blockType: string, block: BlockLayout): boolean =>
  */
 const hasDividers = (blockType: string, block: BlockLayout): boolean => {
   if (!isBanded(blockType, block)) return false;
-  if (blockType === "timeline") return block.showDividers !== false;
+  if (isTimeline(blockType, block)) return block.showDividers !== false;
   return block.showDividers === true;
 };
 
@@ -119,7 +130,7 @@ export const RenderBlocks: React.FC<{
     // the run there cost more than it gave — the ribbon stopped above the
     // block and started again below it, leaving the CTA's own braid stranded
     // in white with a flat cut at each end.
-    const opaque = blockType === "timeline" || layout.showMotif === false;
+    const opaque = isTimeline(blockType, layout) || layout.showMotif === false;
 
     return [
       {

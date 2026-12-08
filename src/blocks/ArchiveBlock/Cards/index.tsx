@@ -1,12 +1,12 @@
 import type { Post, ArchiveBlock as ArchiveBlockProps } from "@/payload-types";
 import React from "react";
 
-import { getReader } from "@/utilities/frontendData";
 import RichText from "@/components/RichText";
 import { cn } from "@/utilities/ui";
 import Link from "next/link";
 import { Media } from "@/components/Media";
 
+import { fetchArchivePosts } from "../fetchPosts";
 import { groupPostsByMonth } from "../groupByMonth";
 import { MonthHeading } from "../MonthHeading";
 
@@ -120,11 +120,7 @@ export const CardsArchiveBlock: React.FC<
 > = async (props) => {
   const {
     id,
-    categories,
     introContent,
-    limit: limitFromProps,
-    populateBy,
-    selectedDocs,
     longCardStyles,
     groupByDate,
     extraMonths,
@@ -137,46 +133,7 @@ export const CardsArchiveBlock: React.FC<
     longCardStyles?.card4 ?? "secondary",
   ];
 
-  const limit = limitFromProps || 6;
-
-  let posts: Post[] = [];
-
-  if (populateBy === "collection") {
-    const payload = await getReader();
-
-    const flattenedCategories = categories?.map((category) => {
-      if (typeof category === "object") return category.id;
-      else return category;
-    });
-
-    const fetchedPosts = await payload.find({
-      collection: "posts",
-      depth: 1,
-      sort: "-publishedAt",
-      limit,
-      ...(flattenedCategories && flattenedCategories.length > 0
-        ? {
-          where: {
-            categories: {
-              in: flattenedCategories,
-            },
-          },
-        }
-        : {}),
-    });
-
-    posts = fetchedPosts.docs;
-  } else {
-    if (selectedDocs?.length) {
-      posts = selectedDocs
-        .map((post) => (typeof post.value === "object" ? post.value : null))
-        .filter(Boolean) as Post[];
-    }
-  }
-
-  // A relationship that failed to populate comes back as a bare id; the card
-  // needs the document, so drop those rather than render an empty shell.
-  posts = posts.filter((post) => typeof post === "object" && post !== null);
+  const { posts } = await fetchArchivePosts(props, 6);
 
   // `!== false` rather than a truth test: the toggle defaults to on, and blocks
   // saved before it existed hold no value at all — they get the months too.

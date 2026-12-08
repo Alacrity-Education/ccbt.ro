@@ -9,7 +9,15 @@ import { CMSLink } from "@/components/Link";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/utilities/ui";
 
-type Entry = NonNullable<TimelineBlockProps["entries"]>[number];
+/**
+ * One month of the timeline. Written by hand in the Timeline block, or built
+ * from posts by the Archive block's Timeline style (ArchiveBlock/Timeline) —
+ * which produces this same shape, so both are drawn by the code below and
+ * cannot drift apart.
+ */
+export type TimelineEntryData = NonNullable<TimelineBlockProps["entries"]>[number];
+
+type Entry = TimelineEntryData;
 
 // Coral "pivot" marker that straddles the rail above each column (verbatim SVG).
 const Pivot: React.FC<{ className?: string }> = ({ className }) => (
@@ -465,7 +473,9 @@ const NudgeControls: React.FC<{
   </div>
 );
 
-export const TimelineBlock: React.FC<TimelineBlockProps> = ({ entries }) => {
+export const TimelineBlock: React.FC<{ entries?: Entry[] | null }> = ({
+  entries,
+}) => {
   const scrollRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   // Both layouts open on the most recent entry: the timeline runs oldest-left to

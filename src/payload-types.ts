@@ -903,7 +903,7 @@ export interface ArchiveBlock {
     };
     [k: string]: unknown;
   } | null;
-  style?: ('text' | 'cards') | null;
+  style?: ('text' | 'cards' | 'timeline') | null;
   /**
    * Files the cards under a heading per calendar month — "Octombrie 2026" — newest month first. With this on, an Individual Selection is re-ordered by date rather than kept in the order you arranged it in.
    */
@@ -918,6 +918,9 @@ export interface ArchiveBlock {
   populateBy?: ('collection' | 'selection') | null;
   relationTo?: 'posts' | null;
   categories?: (number | Category)[] | null;
+  /**
+   * How many posts to take, newest first. On the Timeline style a month the limit cuts through is left out whole rather than shown with only some of its events, so set it high enough to cover the months you want shown.
+   */
   limit?: number | null;
   selectedDocs?:
     | {
@@ -930,6 +933,22 @@ export interface ArchiveBlock {
     card2?: ('primary' | 'secondary' | 'transparent') | null;
     card3?: ('primary' | 'secondary' | 'transparent') | null;
     card4?: ('primary' | 'secondary' | 'transparent') | null;
+  };
+  /**
+   * Each month gets a button to the same month on this page: with "Evenimente" chosen, the April button opens /evenimente#aprilie-2026. Leave empty for no buttons.
+   */
+  timelineLinkPage?: (number | null) | Page;
+  timelineLinkLabel?: string | null;
+  showDividers?: boolean | null;
+  dividerTop?: {
+    pattern?: ('a' | 'b' | 'c' | 'd') | null;
+    bars?: ('default' | 'purple' | 'coral' | 'cyan' | 'green') | null;
+    accent?: ('default' | 'purple' | 'coral' | 'cyan' | 'green') | null;
+  };
+  dividerBottom?: {
+    pattern?: ('a' | 'b' | 'c' | 'd') | null;
+    bars?: ('default' | 'purple' | 'coral' | 'cyan' | 'green') | null;
+    accent?: ('default' | 'purple' | 'coral' | 'cyan' | 'green') | null;
   };
   showMotif?: boolean | null;
   id?: string | null;
@@ -1833,6 +1852,23 @@ export interface ArchiveBlockSelect<T extends boolean = true> {
         card2?: T;
         card3?: T;
         card4?: T;
+      };
+  timelineLinkPage?: T;
+  timelineLinkLabel?: T;
+  showDividers?: T;
+  dividerTop?:
+    | T
+    | {
+        pattern?: T;
+        bars?: T;
+        accent?: T;
+      };
+  dividerBottom?:
+    | T
+    | {
+        pattern?: T;
+        bars?: T;
+        accent?: T;
       };
   showMotif?: T;
   id?: T;
