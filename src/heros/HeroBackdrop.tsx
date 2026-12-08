@@ -48,6 +48,13 @@ export const HeroBackdrop: React.FC<{
   className?: string;
   imgClassName?: string;
   priority?: boolean;
+  /**
+   * Fetch now rather than when the image nears the viewport, without the
+   * priority hint. For a slide about to be shown: it waits off to the side of
+   * a clipped frame, where lazy loading would hold it back until it was
+   * already on screen.
+   */
+  eager?: boolean;
   /** Width the image occupies, for the browser's srcset maths. */
   sizes?: string;
   /**
@@ -62,6 +69,7 @@ export const HeroBackdrop: React.FC<{
   className,
   imgClassName,
   priority = false,
+  eager = false,
   sizes = "100vw",
   objectFit = "cover",
 }) => {
@@ -94,7 +102,7 @@ export const HeroBackdrop: React.FC<{
           objectFit === "contain" ? "object-contain" : "object-cover",
           imgClassName,
         )}
-        loading={priority ? "eager" : "lazy"}
+        loading={priority || eager ? "eager" : "lazy"}
         fetchPriority={priority ? "high" : undefined}
         decoding="async"
       />

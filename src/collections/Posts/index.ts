@@ -100,7 +100,7 @@ export const Posts: CollectionConfig<'posts'> = {
               label: 'Hero slides',
               type: 'array',
               minRows: 0,
-              maxRows: 10,
+              maxRows: 30,
               admin: {
                 initCollapsed: true,
                 description:

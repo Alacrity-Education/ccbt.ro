@@ -1,5 +1,5 @@
 "use client";
-import React, { Suspense, useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import type { Page } from "@/payload-types";
 import { CMSLink } from "@/components/Link";
 import { resolveColor, type HeroOverlay } from "@/heros/heroColor";
@@ -86,16 +86,19 @@ export const SlidingHero: React.FC<Page["hero"] & { color?: HeroOverlay }> = ({
               zIndex: isCurrent ? "10" : "0",
             }}
           >
-            <Suspense fallback={<div className={"loading-spinner"}> </div>}>
-              <Slide
-                slide={slide}
-                fallbackColor={color}
-                align={align}
-                // The first slide is what the page paints on load, so it is the
-                // LCP image and must not be deferred. The rest can wait.
-                priority={index === 0}
-              />
-            </Suspense>
+            <Slide
+              slide={slide}
+              fallbackColor={color}
+              align={align}
+              // The first slide is what the page paints on load, so it is the
+              // LCP image and must not be deferred. The rest can wait.
+              priority={index === 0}
+              // The one on screen and the one coming next are fetched now;
+              // the rest wait their turn. Without this the next slide sat
+              // off to the side of the clipped frame, where lazy loading never
+              // starts it, and only began to download as it slid in.
+              eager={isCurrent || isNext}
+            />
           </div>
         );
       })}
@@ -115,16 +118,50 @@ export const SlidingHero: React.FC<Page["hero"] & { color?: HeroOverlay }> = ({
   );
 };
 
+/**
+ * Whether the image inside `ref` has finished loading — or failed, or there is
+ * none — so the slide can stop showing its loading state.
+ *
+ * Read from the element rather than from an `onLoad` prop: the page is
+ * rendered on the server, and the first image often finishes before React has
+ * hydrated, in which case its load event has already fired and a handler
+ * attached afterwards would wait for ever. `complete` covers that case; the
+ * listeners cover the slides still on their way.
+ */
+const useImageLoaded = (ref: React.RefObject<HTMLElement | null>) => {
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    const img = ref.current?.querySelector("img");
+    if (!img || img.complete) {
+      setLoaded(true);
+      return;
+    }
+
+    const done = () => setLoaded(true);
+    img.addEventListener("load", done);
+    img.addEventListener("error", done);
+    return () => {
+      img.removeEventListener("load", done);
+      img.removeEventListener("error", done);
+    };
+  }, [ref]);
+
+  return loaded;
+};
+
 const Slide = ({
   slide,
   fallbackColor,
   align,
   priority = false,
+  eager = false,
 }: {
   slide: slideType;
   fallbackColor: HeroOverlay;
   align?: HeroAlign | null;
   priority?: boolean;
+  eager?: boolean;
 }) => {
   const { media, mediaMobile, objectFit, title, subtitle, cta } = slide;
   // Each slide sets its own gradient color; fall back to the hero-level color.
@@ -135,6 +172,8 @@ const Slide = ({
   // the same frame and cross-fade through each other, so copy that jumped side
   // between them would read as the layout breaking rather than as a decision.
   const { column, line } = heroAlignment(align);
+  const backdropRef = useRef<HTMLDivElement>(null);
+  const loaded = useImageLoaded(backdropRef);
 
   return (
     <div
@@ -190,11 +229,48 @@ const Slide = ({
       {/* The hero's own colour sits under the image. With `cover` the image hides
           it; with `contain` the image is letterboxed, and this is what the bars
           are filled with — otherwise they fall through to the page's white. */}
-      <div className="absolute inset-0 z-0 select-none" style={{ backgroundColor: bg }}>
+      <div
+        ref={backdropRef}
+        className="absolute inset-0 z-0 select-none"
+        style={{ backgroundColor: bg }}
+      >
+        {/* The loading state, while the slide's image is on its way: a
+            spinner on the slide's own colour, with the copy already in place
+            above it.
+
+            It sits under the image, not over it, which is what makes it safe
+            to render on the server. The page arrives with the spinner in it,
+            and the first image usually finishes before the script that would
+            take the spinner away has run; drawn on top, it would spin over a
+            picture that was already there. Underneath, the image simply
+            covers it the moment it paints. Removing it on load is then only
+            housekeeping — and what keeps it from showing through an image
+            that is letterboxed or has transparent parts.
+
+            Not a <Suspense> fallback: an image never suspends, so a boundary
+            around the slide has nothing to wait for and never shows its
+            fallback — which is how the one that was here behaved. */}
+        {/* A slide with no overlay has no colour of its own — `bg` is unset
+            and the frame is see-through to the white page — yet its copy is
+            set in white for the image it expects. Until that image arrives
+            the frame borrows the brand purple, or the spinner and the title
+            would both be white on white. */}
+        {!loaded && (
+          <div
+            aria-hidden
+            className={cn(
+              "absolute inset-0 flex items-center justify-center",
+              !bg && "bg-primary",
+            )}
+          >
+            <span className="loading loading-spinner loading-xl opacity-70" />
+          </div>
+        )}
         <HeroBackdrop
           desktop={media}
           mobile={mediaMobile}
           priority={priority}
+          eager={eager}
           objectFit={objectFit}
           className="absolute inset-0 h-full w-full"
           imgClassName="object-center"

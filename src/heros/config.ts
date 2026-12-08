@@ -185,7 +185,7 @@ export const hero: Field = {
       interfaceName: 'Slides',
       type: 'array',
       minRows: 1,
-      maxRows: 10,
+      maxRows: 30,
       admin: {
         condition: (_, { type } = {}) => type === 'slidingHero',
       },
