@@ -40,9 +40,6 @@ export type Slides =
               } | null);
           url?: string | null;
           label?: string | null;
-          /**
-           * Choose how the link should be rendered.
-           */
           appearance?: ('brand' | 'brandPlinth' | 'default' | 'secondary' | 'outline') | null;
         };
       };
@@ -249,9 +246,6 @@ export interface Page {
           } | null);
       url?: string | null;
       label?: string | null;
-      /**
-       * Choose how the link should be rendered.
-       */
       appearance?: ('brand' | 'brandPlinth' | 'default' | 'secondary' | 'outline') | null;
     };
     media?: (number | null) | Media;
@@ -609,17 +603,11 @@ export interface CallToActionBlock {
               } | null);
           url?: string | null;
           label?: string | null;
-          /**
-           * Choose how the link should be rendered.
-           */
           appearance?: ('brand' | 'outline' | 'secondary' | 'default') | null;
         };
         id?: string | null;
       }[]
     | null;
-  /**
-   * Finishes the band with the cut top and bottom edges. Left off, the section meets the page squarely.
-   */
   showDividers?: boolean | null;
   dividerTop?: {
     pattern?: ('a' | 'b' | 'c' | 'd') | null;
@@ -845,17 +833,11 @@ export interface ContentBlock {
           [k: string]: unknown;
         } | null;
         media?: (number | null) | Media;
-        /**
-         * L-shaped brand mark drawn over the image's top-right corner.
-         */
         decorator?: {
           enabled?: boolean | null;
           verticalColor?: ('purple' | 'coral' | 'cyan') | null;
           horizontalColor?: ('purple' | 'coral' | 'cyan') | null;
         };
-        /**
-         * Centres this column's contents vertically against the other columns in the row.
-         */
         centerContent?: boolean | null;
         id?: string | null;
       }[]
@@ -870,9 +852,6 @@ export interface ContentBlock {
  * via the `definition` "MediaBlock".
  */
 export interface MediaBlock {
-  /**
-   * Paste any YouTube link — watch, youtu.be, embed or Shorts. Leave empty to show the uploaded file instead.
-   */
   youtubeUrl?: string | null;
   media?: (number | null) | Media;
   showMotif?: boolean | null;
@@ -885,9 +864,6 @@ export interface MediaBlock {
  * via the `definition` "ArchiveBlock".
  */
 export interface ArchiveBlock {
-  /**
-   * Heading 3 renders as the eyebrow, Heading 2 as the heading, paragraphs as body text — in whatever order you write them. Add a Button block for the call to action.
-   */
   introContent?: {
     root: {
       type: string;
@@ -904,23 +880,10 @@ export interface ArchiveBlock {
     [k: string]: unknown;
   } | null;
   style?: ('text' | 'cards' | 'timeline') | null;
-  /**
-   * Files the cards under a heading per calendar month — "Octombrie 2026" — newest month first. With this on, an Individual Selection is re-ordered by date rather than kept in the order you arranged it in.
-   */
   groupByDate?: boolean | null;
-  extraMonths?:
-    | {
-        month: '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | '10' | '11' | '12';
-        year: number;
-        id?: string | null;
-      }[]
-    | null;
   populateBy?: ('collection' | 'selection') | null;
   relationTo?: 'posts' | null;
   categories?: (number | Category)[] | null;
-  /**
-   * How many posts to take, newest first. On the Timeline style a month the limit cuts through is left out whole rather than shown with only some of its events, so set it high enough to cover the months you want shown.
-   */
   limit?: number | null;
   selectedDocs?:
     | {
@@ -934,9 +897,6 @@ export interface ArchiveBlock {
     card3?: ('primary' | 'secondary' | 'transparent') | null;
     card4?: ('primary' | 'secondary' | 'transparent') | null;
   };
-  /**
-   * Each month gets a button to the same month on this page: with "Evenimente" chosen, the April button opens /evenimente#aprilie-2026. Leave empty for no buttons.
-   */
   timelineLinkPage?: (number | null) | Page;
   timelineLinkLabel?: string | null;
   showDividers?: boolean | null;
@@ -1010,13 +970,7 @@ export interface CardBlock {
           [k: string]: unknown;
         } | null;
         color: 'purple' | 'coral' | 'cyan';
-        /**
-         * Enable to add a link to the card
-         */
         withLink?: boolean | null;
-        /**
-         * The description moves to the back of the card and is revealed by clicking it.
-         */
         flippable?: boolean | null;
         link?: {
           type?: ('reference' | 'custom') | null;
@@ -1033,9 +987,6 @@ export interface CardBlock {
           url?: string | null;
           label?: string | null;
         };
-        /**
-         * Optional image shown behind the card, over its color.
-         */
         backgroundImage?: (number | null) | Media;
         backgroundOpacity?: number | null;
         id?: string | null;
@@ -1096,9 +1047,6 @@ export interface StaticMapBlock {
 export interface TimelineBlock {
   entries?:
     | {
-        /**
-         * The coral label, e.g. "IANUARIE 2023".
-         */
         date: string;
         content?: {
           root: {
@@ -1158,18 +1106,12 @@ export interface TeamBlock {
   departments?:
     | {
         name: string;
-        /**
-         * Colours the department's label and all of its cards.
-         */
         color: 'purple' | 'coral';
         members?:
           | {
               name: string;
               role?: string | null;
               photo?: (number | null) | Media;
-              /**
-               * Makes the card clickable and shows the arrow next to the role.
-               */
               withLink?: boolean | null;
               link?: {
                 type?: ('reference' | 'custom') | null;
@@ -1833,13 +1775,6 @@ export interface ArchiveBlockSelect<T extends boolean = true> {
   introContent?: T;
   style?: T;
   groupByDate?: T;
-  extraMonths?:
-    | T
-    | {
-        month?: T;
-        year?: T;
-        id?: T;
-      };
   populateBy?: T;
   relationTo?: T;
   categories?: T;
@@ -2865,9 +2800,6 @@ export interface CardsBlock {
           url?: string | null;
           label?: string | null;
         };
-        /**
-         * Optional image shown behind the card, over its color.
-         */
         backgroundImage?: (number | null) | Media;
         backgroundOpacity?: number | null;
         id?: string | null;

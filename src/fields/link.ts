@@ -198,9 +198,6 @@ export const link: LinkType = ({ appearances, disableLabel = false, overrides = 
     linkResult.fields.push({
       name: 'appearance',
       type: 'select',
-      admin: {
-        description: 'Choose how the link should be rendered.',
-      },
       defaultValue: appearanceOptionsToUse[0]?.value ||'default',
       options: appearanceOptionsToUse,
     })

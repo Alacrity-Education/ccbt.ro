@@ -24,7 +24,6 @@ export const Timeline: Block = {
           type: "text",
           required: true,
           label: "Date label",
-          admin: { description: 'The coral label, e.g. "IANUARIE 2023".' },
         },
         {
           name: "content",

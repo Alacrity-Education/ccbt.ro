@@ -73,7 +73,6 @@ const columnFields: Field[] = [
     type: 'group',
     label: 'Corner decorator',
     admin: {
-      description: "L-shaped brand mark drawn over the image's top-right corner.",
       condition: (_data, siblingData) => siblingData?.type === 'media',
     },
     fields: [
@@ -119,10 +118,6 @@ const columnFields: Field[] = [
     type: 'checkbox',
     label: 'Center content',
     defaultValue: false,
-    admin: {
-      description:
-        "Centres this column's contents vertically against the other columns in the row.",
-    },
   },
 ]
 

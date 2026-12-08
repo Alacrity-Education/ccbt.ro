@@ -13,10 +13,6 @@ export const MediaBlock: Block = {
       name: 'youtubeUrl',
       type: 'text',
       label: 'YouTube link',
-      admin: {
-        description:
-          'Paste any YouTube link — watch, youtu.be, embed or Shorts. Leave empty to show the uploaded file instead.',
-      },
     },
     {
       name: 'media',

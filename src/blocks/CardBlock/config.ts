@@ -62,7 +62,6 @@ export const CardBlock: Block = {
           type: "checkbox",
           label: "Enable Link",
           defaultValue: false,
-          admin: { description: "Enable to add a link to the card" },
         },
         /**
          * Turns the card over on click or tap: the front keeps the title, the
@@ -78,8 +77,6 @@ export const CardBlock: Block = {
           label: "Flip on click",
           defaultValue: false,
           admin: {
-            description:
-              "The description moves to the back of the card and is revealed by clicking it.",
             condition: (_data, siblingData) => siblingData?.withLink !== true,
           },
         },
@@ -98,7 +95,6 @@ export const CardBlock: Block = {
           type: "upload",
           relationTo: "media",
           label: "Background image",
-          admin: { description: "Optional image shown behind the card, over its color." },
         },
         {
           name: "backgroundOpacity",

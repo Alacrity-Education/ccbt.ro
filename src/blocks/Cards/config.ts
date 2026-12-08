@@ -56,10 +56,6 @@ export const CardsBlock: Block = {
           type: "upload",
           relationTo: "media",
           label: "Background image",
-          admin: {
-            description:
-              "Optional image shown behind the card, over its color.",
-          },
         },
         {
           name: "backgroundOpacity",

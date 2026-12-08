@@ -89,8 +89,6 @@ export const CallToAction: Block = {
       label: "Show dividers",
       defaultValue: false,
       admin: {
-        description:
-          "Finishes the band with the cut top and bottom edges. Left off, the section meets the page squarely.",
         condition: (_, sibling) => isBase(sibling?.variant as string),
       },
     },

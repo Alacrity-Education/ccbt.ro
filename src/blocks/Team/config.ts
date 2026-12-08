@@ -31,9 +31,6 @@ export const Team: Block = {
           required: true,
           defaultValue: "coral",
           options: departmentColors,
-          admin: {
-            description: "Colours the department's label and all of its cards.",
-          },
         },
         {
           name: "members",
@@ -56,10 +53,6 @@ export const Team: Block = {
               type: "checkbox",
               label: "Enable link",
               defaultValue: false,
-              admin: {
-                description:
-                  "Makes the card clickable and shows the arrow next to the role.",
-              },
             },
             link({
               appearances: false,
