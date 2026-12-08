@@ -86,9 +86,9 @@
 
 #### 4.5. Instrumentul de accesibilitate
 
-4.5.1. Site-ul pune la dispoziția vizitatorilor un instrument de accesibilitate (Sienna), care permite ajustarea contrastului, a dimensiunii textului și a altor elemente de prezentare. Fișierul care conține acest instrument este solicitat de navigatorul vizitatorului direct de la rețeaua de distribuție a conținutului jsDelivr, la fiecare afișare a unei pagini.
+4.5.1. Site-ul pune la dispoziția vizitatorilor un instrument de accesibilitate (Sienna), care permite ajustarea contrastului, a dimensiunii textului și a altor elemente de prezentare. Fișierul care conține acest instrument este solicitat de navigatorul vizitatorului direct de la rețeaua de distribuție a conținutului jsDelivr, operată de Volentio JSD Limited, societate înregistrată în Anglia și Țara Galilor sub numărul 14984373, cu sediul în Suite 2a1, Northside House, Mount Pleasant, Barnet, EN4 9EB, Regatul Unit, la fiecare afișare a unei pagini.
 
-4.5.2. Ca urmare a acestei solicitări directe, operatorul rețelei jsDelivr primește adresa IP a vizitatorului, identificatorul aplicației client și adresa de proveniență. Nu transmitem acestui operator nicio altă dată și nu primim în schimb nicio informație privind vizitatorul.
+4.5.2. Ca urmare a acestei solicitări directe, operatorul rețelei jsDelivr primește adresa IP a vizitatorului, identificatorul aplicației client și adresa de proveniență. Nu transmitem acestui operator nicio altă dată și nu primim în schimb nicio informație privind vizitatorul. Operatorul rețelei jsDelivr prelucrează aceste date în nume propriu, pentru furnizarea și securitatea serviciului și pentru întocmirea unor statistici agregate de descărcare, iar fișierele sunt livrate prin intermediul furnizorilor săi Cloudflare, Fastly și Gcore. Politica sa de confidențialitate este disponibilă la [https://www.jsdelivr.com/terms/privacy-policy](https://www.jsdelivr.com/terms/privacy-policy).
 
 4.5.3. Atunci când vizitatorul modifică o setare de accesibilitate, instrumentul stochează preferința astfel exprimată în memoria locală a navigatorului sau, dacă aceasta nu este disponibilă, într-un cookie plasat pe domeniul Site-ului, valabil 365 de zile. Nicio astfel de informație nu este stocată înainte de exprimarea unei preferințe și nu ne este transmisă.
 
@@ -124,7 +124,7 @@
 - **Cloudflare, Inc.** — funcție: livrarea Site-ului și protecția împotriva atacurilor; date: cele menționate la clauza 4.1.1; locul prelucrării: rețeaua globală de puncte de distribuție.
 - **Microsoft Ireland Operations Limited (Microsoft Azure)** — funcție: furnizarea infrastructurii pe care rulează serverul menționat la clauza 4.1.2; date: cele menționate la clauzele 4.1.1 și 4.4.1, astfel cum sunt păstrate pe acel server; locul prelucrării: Germania.
 - **CartoDB Inc. (CARTO)** — funcție: furnizarea imaginilor cartografice; date: cele menționate la clauza 4.2.2; locul prelucrării: Statele Unite ale Americii.
-- **[]** — funcție: livrarea instrumentului de accesibilitate (rețeaua jsDelivr); date: cele menționate la clauza 4.5.2; locul prelucrării: rețea globală.
+- **Volentio JSD Limited (jsDelivr)** — funcție: livrarea instrumentului de accesibilitate; date: cele menționate la clauza 4.5.2; locul prelucrării: Regatul Unit și rețeaua globală a furnizorilor săi de distribuție (Cloudflare, Fastly, Gcore).
 - **Google Ireland Limited** — funcție: găzduirea conținutului video (YouTube); date: cele menționate la clauza 4.3.2; locul prelucrării: global.
 - **Google Ireland Limited** — funcție: transmiterea mesajelor de e-mail (Google Workspace); date: conținutul comunicării; locul prelucrării: global.
 
