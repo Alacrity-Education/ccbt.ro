@@ -28,6 +28,7 @@ import {CarouselLogoBlock} from "@/blocks/LogoCarouselBlock/config";
 import { StaticMap } from "@/blocks/StaticMap/config";
 import { Team } from "@/blocks/Team/config";
 import { Gallery } from "@/blocks/Gallery/config";
+import { DocumentsBlock } from "@/blocks/Documents/config";
 
 export const Pages: CollectionConfig<'pages'> = {
   slug: 'pages',
@@ -80,7 +81,7 @@ export const Pages: CollectionConfig<'pages'> = {
             {
               name: 'layout',
               type: 'blocks',
-              blocks: [CallToAction, Content, MediaBlock, Archive, FormBlock,CardBlock, CarouselLogoBlock, StaticMap, Timeline, Team, Gallery, PublicationsBlock ],
+              blocks: [CallToAction, Content, MediaBlock, Archive, FormBlock,CardBlock, CarouselLogoBlock, StaticMap, Timeline, Team, Gallery, PublicationsBlock, DocumentsBlock ],
               required: false,
               admin: {
                 initCollapsed: true,

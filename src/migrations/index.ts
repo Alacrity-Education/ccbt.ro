@@ -22,6 +22,7 @@ import * as migration_20261126_140845_archive_extra_months from './20261126_1408
 import * as migration_20261126_143035_gallery_block from './20261126_143035_gallery_block';
 import * as migration_20261208_185700_archive_timeline_style from './20261208_185700_archive_timeline_style';
 import * as migration_20261208_214634_archive_drop_extra_months from './20261208_214634_archive_drop_extra_months';
+import * as migration_20261212_123028_documents_block from './20261212_123028_documents_block';
 
 export const migrations = [
   {
@@ -142,6 +143,11 @@ export const migrations = [
   {
     up: migration_20261208_214634_archive_drop_extra_months.up,
     down: migration_20261208_214634_archive_drop_extra_months.down,
-    name: '20261208_214634_archive_drop_extra_months'
+    name: '20261208_214634_archive_drop_extra_months',
+  },
+  {
+    up: migration_20261212_123028_documents_block.up,
+    down: migration_20261212_123028_documents_block.down,
+    name: '20261212_123028_documents_block'
   },
 ];

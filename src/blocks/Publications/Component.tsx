@@ -4,6 +4,7 @@ import type { Media as MediaType, PublicationsBlock as Props } from "@/payload-t
 
 import { Media } from "@/components/Media";
 import { cn } from "@/utilities/ui";
+import { fileSize } from "@/utilities/fileSize";
 import { getMediaUrl } from "@/utilities/getMediaUrl";
 
 /**
@@ -28,18 +29,6 @@ const SPINES = [
 
 const isMedia = (v: unknown): v is MediaType =>
   typeof v === "object" && v !== null && "url" in v;
-
-/**
- * Bytes as the reader needs them: a round number and a unit, because the point
- * is "can I open this on my phone", not accounting. Payload records `filesize`
- * on every upload, so this costs no extra field.
- */
-const fileSize = (bytes?: number | null): string | null => {
-  if (!bytes || bytes < 1) return null;
-  const mb = bytes / 1_000_000;
-  if (mb >= 1) return `${mb < 10 ? mb.toFixed(1) : Math.round(mb)} MB`;
-  return `${Math.max(1, Math.round(bytes / 1000))} kB`;
-};
 
 export const PublicationsBlockComponent: React.FC<Props> = ({ heading, items }) => {
   if (!items?.length) return null;

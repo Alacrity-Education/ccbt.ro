@@ -286,6 +286,7 @@ export interface Page {
         | TeamBlock
         | GalleryBlock
         | PublicationsBlock
+        | DocumentsBlock
       )[]
     | null;
   meta?: {
@@ -1188,6 +1189,31 @@ export interface PublicationsBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DocumentsBlock".
+ */
+export interface DocumentsBlock {
+  sections?:
+    | {
+        title?: string | null;
+        items?:
+          | {
+              title: string;
+              file: number | Media;
+              date?: string | null;
+              description?: string | null;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  showMotif?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'documents';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".
  */
 export interface Redirect {
@@ -1642,6 +1668,7 @@ export interface PagesSelect<T extends boolean = true> {
         team?: T | TeamBlockSelect<T>;
         gallery?: T | GalleryBlockSelect<T>;
         publications?: T | PublicationsBlockSelect<T>;
+        documents?: T | DocumentsBlockSelect<T>;
       };
   meta?:
     | T
@@ -2012,6 +2039,30 @@ export interface PublicationsBlockSelect<T extends boolean = true> {
         year?: T;
         file?: T;
         url?: T;
+        id?: T;
+      };
+  showMotif?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DocumentsBlock_select".
+ */
+export interface DocumentsBlockSelect<T extends boolean = true> {
+  sections?:
+    | T
+    | {
+        title?: T;
+        items?:
+          | T
+          | {
+              title?: T;
+              file?: T;
+              date?: T;
+              description?: T;
+              id?: T;
+            };
         id?: T;
       };
   showMotif?: T;

@@ -34,6 +34,7 @@ import { TimelineBlock } from "@/blocks/Timeline/Component";
 import { TeamBlock } from "@/blocks/Team/Component";
 import { GalleryBlock } from "@/blocks/Gallery/Component";
 import { PublicationsBlockComponent } from "@/blocks/Publications/Component";
+import { DocumentsBlockComponent } from "@/blocks/Documents/Component";
 
 const blockComponents = {
   archive: ArchiveBlock,
@@ -48,6 +49,7 @@ const blockComponents = {
   team: TeamBlock,
   gallery: GalleryBlock,
   publications: PublicationsBlockComponent,
+  documents: DocumentsBlockComponent,
 };
 
 /**
