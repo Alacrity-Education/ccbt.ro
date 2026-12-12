@@ -4,13 +4,13 @@
 
 ### 1. Identitatea operatorului și datele de contact
 
-1.1. Prezentul site, disponibil la adresa ccbt.ro și la subdomeniile acesteia („**Site-ul**”), este administrat de **Centrul Cultural Botoșani**, instituție publică de cultură aflată sub autoritatea Consiliului Județean Botoșani, înființată în anul 2026 prin [], cu sediul în [], cod de identificare fiscală (CIF) [] („**noi**”, „**Centrul**”).
+1.1. Prezentul site, disponibil la adresa ccbt.ro și la subdomeniile acesteia („**Site-ul**”), este administrat de **Centrul Cultural Botoșani**, instituție publică de cultură aflată sub autoritatea Consiliului Județean Botoșani, înființată prin Hotărârea Consiliului Județean Botoșani nr. 46 din 19 februarie 2026, cu sediul în municipiul Botoșani, strada Unirii nr. 10, cod poștal 710220 („**noi**”, „**Centrul**”).
 
 1.2. Centrul acționează în calitate de operator al datelor cu caracter personal descrise în prezenta politică, în înțelesul articolului 4 punctul 7 din Regulamentul (UE) 2016/679 („**RGPD**”), în limitele arătate mai jos.
 
-1.3. Solicitările privind prezenta politică sau exercitarea drepturilor prevăzute la secțiunea 9 ne pot fi adresate la adresa de e-mail contact@ccbt.ro sau, în scris, la sediul Centrului, și vor fi soluționate fără întârziere.
+1.3. Solicitările privind prezenta politică sau exercitarea drepturilor prevăzute la secțiunea 9 ne pot fi adresate la adresa de e-mail [protectiadatelor@ccbt.ro](mailto:protectiadatelor@ccbt.ro) sau, în scris, la sediul Centrului.
 
-1.4. În calitate de autoritate publică, Centrul are obligația de a desemna un responsabil cu protecția datelor, potrivit articolului 37 alineatul (1) litera (a) din RGPD. Responsabilul cu protecția datelor poate fi contactat la [].
+1.4. În calitate de autoritate publică, Centrul are obligația de a desemna un responsabil cu protecția datelor, potrivit articolului 37 alineatul (1) litera (a) din RGPD. Responsabilul cu protecția datelor desemnat de Centru, Violeta Grigore, poate fi contactat la adresa de e-mail [protectiadatelor@ccbt.ro](mailto:protectiadatelor@ccbt.ro) sau, în scris, la sediul Centrului.
 
 ### 2. Domeniu de aplicare
 
@@ -109,8 +109,6 @@
 5.1. Site-ul utilizează următoarele cookie-uri și tehnologii similare:
 
 - **Preferințe de accesibilitate** (memorie locală sau cookie) — origine: primară; scop: reținerea setărilor de accesibilitate alese de vizitator; durată: până la ștergerea datelor de navigare, respectiv 365 de zile în cazul cookie-ului; consimțământ necesar: nu (strict necesar).
-- **payload-token** (cookie) — origine: primară; scop: autentificarea personalului editorial în sistemul de administrare a conținutului; plasat exclusiv la autentificarea persoanelor autorizate și niciodată în privința vizitatorilor Site-ului; durată: 2 ore de la autentificare; consimțământ necesar: nu (strict necesar).
-- **payload-theme** (memorie locală) — origine: primară; scop: reținerea variantei de afișare (luminoasă sau întunecată) alese în interfața de administrare a conținutului; plasat exclusiv pentru personalul editorial și niciodată în privința vizitatorilor Site-ului; durată: până la ștergerea datelor de navigare; consimțământ necesar: nu (strict necesar).
 - **Solicitări de imagini cartografice** — origine: CARTO; scop: afișarea hărților; durată: nu se aplică (nu se stochează informații în echipamentul terminal); consimțământ necesar: nu.
 - **Solicitarea instrumentului de accesibilitate** — origine: jsDelivr; scop: livrarea fișierului instrumentului; durată: nu se aplică (nu se stochează informații în echipamentul terminal); consimțământ necesar: nu.
 - **Cookie-uri și identificatori similari YouTube** — origine: Google; scop: redarea conținutului video și scopurile proprii ale Google; durată: stabilită de Google; consimțământ necesar: da (a se vedea clauza 4.3).
