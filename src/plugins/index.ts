@@ -12,6 +12,8 @@ import { slugField } from 'payload'
 import { searchFields } from '@/search/fieldOverrides'
 import { phoneBlock, selectOverride } from './formFields'
 import { beforeSyncWithSearch } from '@/search/beforeSync'
+import { payloadPluginCollectionsGlobalsWebhook } from '@alacrity-education/payload-plugin-collections-globals-webhook'
+import type { WebhookDocumentContext } from '@alacrity-education/payload-plugin-collections-globals-webhook'
 
 import { Page, Post } from '@/payload-types'
 import { getServerSideURL } from '@/utilities/getURL'
@@ -22,6 +24,10 @@ import { slugify } from '@/utilities/slugify'
 // here, so pre-filling it with the name as well printed it twice in every tab
 // that used the generate button.
 const generateTitle: GenerateTitle<Post | Page> = ({ doc }) => doc?.title ?? ''
+
+// A draft save changes nothing on the live site, so only a published page or
+// post rebuilds it.
+const publishedOnly = ({ doc }: WebhookDocumentContext): boolean => doc._status === 'published'
 
 const generateURL: GenerateURL<Post | Page> = ({ doc }) => {
   const url = getServerSideURL()
@@ -154,6 +160,38 @@ export const plugins: Plugin[] = [
       fields: ({ defaultFields }) => {
         return [...defaultFields, ...searchFields]
       },
+    },
+  }),
+  // Rebuilds the static site (ccbt.ro) after an admin save: the webhook is the
+  // rebuild worker (cron-refresh-github, deployed for this repository), which
+  // starts the "Static site" workflow. The same setup as new.alacrity.education.
+  //
+  // Always enabled, even without a URL: the plugin's admin component is in the
+  // import map either way, and an unset URL shows "Webhook target is not
+  // configured" on save instead of doing nothing silently.
+  //
+  // It fires only from the admin panel, once the save has committed. Scheduled
+  // publishes, unpublishing and API writes do not fire it; the worker's hourly
+  // rebuild picks those up.
+  //
+  // Listed: everything that can change the built output, not just what the
+  // routes query directly. A swapped image or an edited form changes the pages
+  // that show it without those pages being written to. Last in this list, so
+  // the forms collection added by the form builder above exists by now.
+  payloadPluginCollectionsGlobalsWebhook({
+    url: process.env.PAYLOAD_WEBHOOK_URL,
+    // Only pages and posts have drafts, so only they can be filtered to
+    // published saves; the rest have no _status at all.
+    collections: {
+      pages: { filter: publishedOnly },
+      posts: { filter: publishedOnly },
+      categories: true,
+      media: true,
+      forms: true,
+    },
+    globals: {
+      header: true,
+      footer: true,
     },
   }),
 ]

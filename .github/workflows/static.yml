@@ -14,7 +14,12 @@
 # - Pull request into main: the identical build, deployed as a preview under
 #   the alias pr-<number>, with its link posted on the PR. Never over production.
 # - workflow_call / workflow_dispatch: so a CMS "content published" webhook
-#   relay can rebuild the site without a code change.
+#   relay can rebuild the site without a code change. That relay is the
+#   cron-refresh-github worker, deployed for this repository as
+#   cron-refresh-payload-ccbt (vars: GITHUB_OWNER=Alacrity-Education,
+#   GITHUB_REPO=ccbt.ro, GITHUB_WORKFLOW=static.yml, GITHUB_REF=main). It
+#   dispatches this workflow hourly, and whenever the CMS's webhook plugin
+#   calls it after an admin save (PAYLOAD_WEBHOOK_URL, src/plugins/index.ts).
 #
 # Repository configuration:
 #   secrets.CLOUDFLARE_API_TOKEN     - token with the "Cloudflare Pages: Edit"

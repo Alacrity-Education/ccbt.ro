@@ -21,6 +21,7 @@
     "test:int": "cross-env NODE_OPTIONS=--no-deprecation vitest run --config ./vitest.config.mts"
   },
   "dependencies": {
+    "@alacrity-education/payload-plugin-collections-globals-webhook": "^0.2.0",
     "@payloadcms/admin-bar": "3.86.0",
     "@payloadcms/db-postgres": "3.86.0",
     "@payloadcms/email-nodemailer": "^3.86.0",

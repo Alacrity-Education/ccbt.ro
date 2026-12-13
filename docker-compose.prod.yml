@@ -13,6 +13,8 @@
 #                           bundle at build time
 #   CRON_SECRET             authenticates scheduled jobs
 #   PREVIEW_SECRET          validates draft preview links
+#   PAYLOAD_WEBHOOK_URL     the rebuild worker's /dispatch URL with its key
+#                           (?key=...); set, admin saves rebuild ccbt.ro
 services:
   # The runtime image is a traced standalone bundle with no Payload CLI, so
   # migrations run from a separate image built from the `migrator` stage.
@@ -37,6 +39,7 @@ services:
       NEXT_PUBLIC_SERVER_URL: '${NEXT_PUBLIC_SERVER_URL}'
       CRON_SECRET: '${CRON_SECRET}'
       PREVIEW_SECRET: '${PREVIEW_SECRET}'
+      PAYLOAD_WEBHOOK_URL: '${PAYLOAD_WEBHOOK_URL:-}'
     ports:
       - '3000:3000'
     volumes:
