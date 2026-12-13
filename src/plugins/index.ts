@@ -5,6 +5,7 @@ import { redirectsPlugin } from '@payloadcms/plugin-redirects'
 import { seoPlugin } from '@payloadcms/plugin-seo'
 import { searchPlugin } from '@payloadcms/plugin-search'
 import { Plugin } from 'payload'
+import type { UIField } from 'payload'
 import { revalidateRedirects } from '@/hooks/revalidateRedirects'
 import { GenerateTitle, GenerateURL } from '@payloadcms/plugin-seo/types'
 import { FixedToolbarFeature, HeadingFeature, lexicalEditor } from '@payloadcms/richtext-lexical'
@@ -12,6 +13,7 @@ import { slugField } from 'payload'
 import { searchFields } from '@/search/fieldOverrides'
 import { phoneBlock, selectOverride } from './formFields'
 import { beforeSyncWithSearch } from '@/search/beforeSync'
+import { formSubmissionsCsv } from '@/endpoints/formSubmissionsCsv'
 import { payloadPluginCollectionsGlobalsWebhook } from '@alacrity-education/payload-plugin-collections-globals-webhook'
 import type { WebhookDocumentContext } from '@alacrity-education/payload-plugin-collections-globals-webhook'
 
@@ -28,6 +30,19 @@ const generateTitle: GenerateTitle<Post | Page> = ({ doc }) => doc?.title ?? ''
 // A draft save changes nothing on the live site, so only a published page or
 // post rebuilds it.
 const publishedOnly = ({ doc }: WebhookDocumentContext): boolean => doc._status === 'published'
+
+// On a form's edit view: downloads its submissions as CSV. Presentational —
+// no column, no migration.
+const submissionsExportField: UIField = {
+  name: 'submissionsExport',
+  type: 'ui',
+  admin: {
+    position: 'sidebar',
+    components: {
+      Field: '@/components/FormSubmissionsExport/DownloadButton#DownloadSubmissionsButton',
+    },
+  },
+}
 
 const generateURL: GenerateURL<Post | Page> = ({ doc }) => {
   const url = getServerSideURL()
@@ -128,12 +143,18 @@ export const plugins: Plugin[] = [
       select: selectOverride,
     },
     formOverrides: {
+      // GET /api/forms/:id/submissions-csv, behind the download buttons.
+      endpoints: [formSubmissionsCsv],
       fields: ({ defaultFields }) => {
         // A slug, so the static site can post to a name it can read rather
         // than to a numeric id it would have to look up at build time and
         // would silently point at the wrong form if one were ever recreated.
         // Same field the pages use, generated from the title.
-        return [slugField({ slugify }), ...defaultFields].map((field) => {
+        return [
+          slugField({ slugify }),
+          submissionsExportField,
+          ...defaultFields,
+        ].map((field) => {
           if ('name' in field && field.name === 'confirmationMessage') {
             return {
               ...field,
@@ -150,6 +171,14 @@ export const plugins: Plugin[] = [
           }
           return field
         })
+      },
+    },
+    formSubmissionOverrides: {
+      admin: {
+        components: {
+          // A download per form above the list (src/components/FormSubmissionsExport).
+          beforeListTable: ['@/components/FormSubmissionsExport/ListExport#FormSubmissionsListExport'],
+        },
       },
     },
   }),
